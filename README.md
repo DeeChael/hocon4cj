@@ -22,7 +22,7 @@ let parser = HoconParser(input)
 let root = parser.parse() as HoconObject
 
 // 访问数据
-let server = root["server"].getOrThrow() as HoconObject
+let server = root.getOrThrow()["server"].getOrThrow() as HoconObject
 let port = (server.getOrThrow()["port"].getOrThrow() as HoconNumber).getOrThrow().asInt64()
 
 println("Port is: ${port}") // 输出: Port is: 8080
